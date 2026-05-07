@@ -1,0 +1,31 @@
+@model EventEase.Models.Booking
+
+@{
+    ViewData["Title"] = "Booking Details";
+}
+
+<h1>Booking Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Booking ID</dt>
+        <dd class="col-sm-10">@Model.BookingId</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.BookingReference)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.BookingReference)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.BookingDate)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.BookingDate)</dd>
+
+        <dt class="col-sm-2">Venue</dt>
+        <dd class="col-sm-10">@Model.Venue?.Name - @Model.Venue?.Location</dd>
+
+        <dt class="col-sm-2">Event</dt>
+        <dd class="col-sm-10">@Model.Event?.Name (@Model.Event?.StartDate - @Model.Event?.EndDate)</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.BookingId" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
